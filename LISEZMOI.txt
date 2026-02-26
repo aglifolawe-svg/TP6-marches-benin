@@ -1,0 +1,112 @@
+╔══════════════════════════════════════════════════════════════════════╗
+║              MARCHÉS DU BÉNIN - GUIDE D'INSTALLATION                 ║
+║          Application de Gestion des Marchés du Bénin                 ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+📋 PRÉ-REQUIS
+─────────────────────────────────────────────────────────────────────
+✅ XAMPP installé (Apache + PHP)
+✅ PostgreSQL installé (avec pgAdmin)
+✅ Mot de passe PostgreSQL connu
+
+══════════════════════════════════════════════════════════════════════
+ÉTAPE 1 — COPIER LE PROJET DANS XAMPP
+══════════════════════════════════════════════════════════════════════
+
+1. Copier le dossier "marches_benin"
+2. Coller dans: C:\xampp\htdocs\
+3. Résultat: C:\xampp\htdocs\marches_benin\
+
+══════════════════════════════════════════════════════════════════════
+ÉTAPE 2 — CRÉER LA BASE DE DONNÉES
+══════════════════════════════════════════════════════════════════════
+
+1. Ouvrir pgAdmin
+2. Clic droit sur "Databases" → Create → Database
+3. Nom de la base: marchesBenin
+4. Owner: postgres
+5. Cliquer "Save"
+
+══════════════════════════════════════════════════════════════════════
+ÉTAPE 3 — IMPORTER LES TABLES
+══════════════════════════════════════════════════════════════════════
+
+1. Dans pgAdmin, cliquer sur la base "marchesBenin"
+2. Menu: Tools → Query Tool (ou icône ⚡)
+3. Ouvrir le fichier "marches_benin.sql"
+4. Tout sélectionner (Ctrl+A) et copier (Ctrl+C)
+5. Coller dans Query Tool (Ctrl+V)
+6. Cliquer Execute (▶) ou F5
+7. Résultat: "Query returned successfully"
+
+══════════════════════════════════════════════════════════════════════
+ÉTAPE 4 — CONFIGURER LA CONNEXION
+══════════════════════════════════════════════════════════════════════
+
+1. Ouvrir: C:\xampp\htdocs\marches_benin\connexion.php
+2. Modifier ligne 10:
+
+   $password = 'azerty';  // ← METTRE VOTRE MOT DE PASSE
+
+3. Enregistrer le fichier
+
+══════════════════════════════════════════════════════════════════════
+ÉTAPE 5 — DÉMARRER L'APPLICATION
+══════════════════════════════════════════════════════════════════════
+
+1. Ouvrir XAMPP Control Panel
+2. Cliquer "Start" sur la ligne Apache (devient vert)
+3. Ouvrir le navigateur
+4. Aller sur: http://localhost/marches_benin
+
+══════════════════════════════════════════════════════════════════════
+📁 STRUCTURE DU PROJET
+══════════════════════════════════════════════════════════════════════
+
+marches_benin/
+├── connexion.php          → Connexion PostgreSQL
+├── menu.php               → Navigation Bootstrap
+├── index.php              → Liste des marchés (cartes 3 par ligne)
+├── create.php             → Formulaire ajout + script PHP insert
+├── supprimer_marche.php   → Supprimer un marché
+├── marches_benin.sql      → Script base de données
+├── css/
+│   └── bootstrap.min.css
+├── js/
+│   └── bootstrap.bundle.min.js
+└── image/                 → Images marchés uploadées
+
+══════════════════════════════════════════════════════════════════════
+🎯 FONCTIONNALITÉS
+══════════════════════════════════════════════════════════════════════
+
+✓ Lister tous les marchés sous forme de cartes (3 par ligne)
+✓ Afficher image, nom, capacité, ville, description, téléphone
+✓ Ajouter un nouveau marché (avec upload d'image)
+✓ Supprimer un marché
+
+══════════════════════════════════════════════════════════════════════
+📊 DONNÉES DE TEST
+══════════════════════════════════════════════════════════════════════
+
+2 villes insérées: Cotonou, Porto-Novo
+
+3 marchés de test:
+- Gbégamey (1000 places, Cotonou)
+- Mènontin  (1500 places, Cotonou)
+- Wologuèdè (800 places, Cotonou)
+
+2 types d'emplacement: Halle, Hangar amélioré
+
+══════════════════════════════════════════════════════════════════════
+💡 TECHNOLOGIES UTILISÉES
+══════════════════════════════════════════════════════════════════════
+
+- Backend: PHP 8.x
+- Base de données: PostgreSQL (base: marchesBenin)
+- Frontend: Bootstrap 5 (local, pas de CDN)
+- Sécurité: Requêtes préparées (PDO) contre injections SQL
+
+══════════════════════════════════════════════════════════════════════
+
+Projet prêt à l'emploi ! 🚀
